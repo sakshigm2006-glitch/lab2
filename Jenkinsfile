@@ -1,11 +1,13 @@
 
+
 pipeline {
     agent any
 
     stages {
         stage('Clone Repository') {
             steps {
-                git 'https://github.com/sakshigm2006-glitch/lab2.git'
+                git branch: 'main',
+                    url: 'https://github.com/sakshigm2006-glitch/lab2.git'
             }
         }
 
@@ -17,7 +19,8 @@ pipeline {
 
         stage('Run Python') {
             steps {
-                sh 'python3 first.py'
+                bat 'python --version'
+                bat 'python first.py'
             }
         }
     }
