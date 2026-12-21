@@ -1,35 +1,24 @@
+
 pipeline {
     agent any
 
     stages {
-        stage('Checkout Source Code') {
+        stage('Clone Repository') {
             steps {
-                echo 'Pulling code from Git repository...'
-                checkout scm
+                git 'https://github.com/sakshigm2006-glitch/lab2.git'
             }
         }
 
-        stage('Build & Execute Script') {
+        stage('Build') {
             steps {
-                echo 'Running first.py...'
-                bat 'python first.py'
+                echo 'Building lab2 project'
             }
         }
 
-        stage('Code Stability Check') {
+        stage('Run Python') {
             steps {
-                echo 'Verifying pipeline execution...'
-                bat 'echo "Python script executed successfully!"'
+                sh 'python3 first.py'
             }
-        }
-    }
-
-    post {
-        success {
-            echo 'SUCCESS: CI Pipeline completed successfully!'
-        }
-        failure {
-            echo 'FAILURE: Pipeline failed. Check build logs.'
         }
     }
 }
